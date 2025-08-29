@@ -1,0 +1,31 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Leer el archivo
+df = pd.read_csv('covid19_estados_20210520.csv')
+
+# Filtrar exactamente el estado Sinaloa
+sinaloa = df[df['nombre'] == 'SINALOA']
+
+# Extraer los valores desde la columna 3 hasta el día 500
+valores = sinaloa.iloc[0, 3:].astype(int).values[:501]
+dias = list(range(501))
+
+# grafica
+plt.figure(figsize=(10, 6))
+plt.plot(dias, valores, color='brown', label='SINALOA')
+
+# titulos y etiquetas
+plt.title("Evolución de casos confirmados en Sinaloa", fontsize=18)
+plt.xlabel("Días", fontsize=14)
+plt.ylabel("Número de casos", fontsize=14)
+
+# caudricula para mayor claridad
+plt.grid(True, linestyle='--', alpha=0.5)
+
+#leyenda para identificar series
+plt.legend(loc='upper left', fontsize=10, title="ESTADO")
+
+#mostrar la grafica hecha
+plt.tight_layout()
+plt.show()
